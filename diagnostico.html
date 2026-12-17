@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório QR</title>
+</head>
+<body>
+<h1>Diagnóstico do dispositivo</h1>
+<p>Esta demonstração identifica informações básicas do navegador.</p>
+
+<button onclick="diagnosticar()">Iniciar diagnóstico</button>
+
+<pre id="resultado"></pre>
+
+<script>
+function diagnosticar() {
+  const dados = {
+    sistema: navigator.userAgent,
+    idioma: navigator.language,
+    resolucao: screen.width + " x " + screen.height,
+    plataforma: navigator.platform,
+    navegador: navigator.vendor
+  };
+
+  document.getElementById("resultado").textContent =
+    JSON.stringify(dados, null, 2);
+}
+</script>
+</body>
+</html>
